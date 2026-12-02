@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"İncirim Atölye","description":"El yapımı doğal soya mumları ve özel günler için konsept hediyeler.","sameAs":["https://www.instagram.com/incirim_atolye/"]}
+{"@context":"https://schema.org","@type":"Organization","name":"İncirim Atölye","description":"El yapımı doğal soya mumları ve özel günler için konsept hediyeler.","telephone":"+905057193231","sameAs":["https://www.instagram.com/incirim_atolye/"]}
 </script>
 <style>
 /* Düzen: atölye masası. Kemerli video vitrin + mum ışığı, akan ürün şeridi, etkileşimli raf (seçim sipariş notuna gider),
@@ -421,26 +421,26 @@ p{margin:0}
     <div class="sar">
       <div>
         <h2>Sipariş için <em>yazmanız yeterli</em></h2>
-        <p class="giris">Yandaki not seçtiğiniz ürünlerle kendiliğinden dolar. Kopyalayıp mesaj olarak gönderin; ayrıntıları birlikte konuşalım.</p>
+        <p class="giris">Yandaki not seçtiğiniz ürünlerle kendiliğinden dolar. WhatsApp'tan tek dokunuşla gönderin ya da Instagram'dan DM atın; ayrıntıları birlikte konuşalım.</p>
         <div class="kanallar">
           <div class="kanal">
             <div><h3>Instagram</h3><p>@incirim_atolye hesabına DM</p></div>
             <a class="dugme acik" href="https://www.instagram.com/incirim_atolye/" target="_blank" rel="noopener">DM gönder</a>
           </div>
           <div class="kanal">
-            <div><h3>WhatsApp</h3><p>Hızlı yazışma ve fotoğraf paylaşımı</p></div>
-            <span class="eksik">Numara eklenecek</span>
+            <div><h3>WhatsApp</h3><p>+90 505 719 32 31</p></div>
+            <a class="dugme acik" id="wa-kanal" href="https://wa.me/905057193231" target="_blank" rel="noopener">WhatsApp'tan yaz</a>
           </div>
         </div>
       </div>
       <div class="not-kart">
         <h3>Sipariş notunuz</h3>
-        <p class="yardim">Raftan ürün seçtikçe güncellenir. Adet ve tarihi ekleyebilirsiniz.</p>
+        <p class="yardim">Raftan ürün seçtikçe güncellenir. Adet ve tarihi ekleyip WhatsApp'ta gönderin ya da kopyalayıp DM olarak yapıştırın.</p>
         <label for="not">Mesaj</label>
         <textarea id="not" spellcheck="false"></textarea>
         <div class="satir">
-          <button class="dugme dolu" id="kopyala" type="button">Notu kopyala</button>
-          <a class="dugme bos" href="#raf">Ürün ekle</a>
+          <a class="dugme dolu" id="wa-not" href="https://wa.me/905057193231" target="_blank" rel="noopener">WhatsApp'ta gönder</a>
+          <button class="dugme bos" id="kopyala" type="button">Notu kopyala</button>
         </div>
         <p class="durum" id="durum" aria-live="polite"></p>
       </div>
@@ -502,6 +502,11 @@ p{margin:0}
     });
     sayac.textContent = secili.length ? secili.length + ' ürün notunuza eklendi.' : 'Henüz ürün seçmediniz.';
     if(!elle) not.value = metin();
+    waGuncelle();
+  }
+  function waGuncelle(){
+    var h = 'https://wa.me/905057193231?text=' + encodeURIComponent(not.value);
+    document.getElementById('wa-not').href = h;
   }
   document.querySelectorAll('[data-urun]').forEach(function(b){
     b.addEventListener('click', function(){
@@ -510,7 +515,7 @@ p{margin:0}
       elle = false; guncelle();
     });
   });
-  not.addEventListener('input', function(){ elle = true; });
+  not.addEventListener('input', function(){ elle = true; waGuncelle(); });
   document.getElementById('kopyala').addEventListener('click', function(){
     var t = not.value;
     function elleSec(){ not.focus(); not.select(); durum.textContent = 'Not seçildi; Ctrl+C ile kopyalayabilirsiniz.'; }
